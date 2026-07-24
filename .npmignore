@@ -1,0 +1,29 @@
+# Local development and editor files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Source, tests, and build tooling
+src/
+test/
+tsconfig.json
+
+# Project-only docs and prototypes
+miniapp-ui-prototype.html
+miniapp-ui-prototype.md
+
+# Common VCS and CI files
+.git/
+.github/
+.gitignore
+
+# Keep the published build output
+!dist/
