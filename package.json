@@ -1,32 +1,22 @@
 {
   "name": "naworo-js",
+  "private": true,
   "version": "0.0.1",
-  "description": "A lightweight frontend framework core for Naworo projects.",
-  "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "files": [
-    "dist"
+  "workspaces": [
+    "packages/*"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
-    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+    "build": "npm run build -w @naworo/data-base && npm run build -w @naworo/tool && npm run build -w @naworo/user",
+    "dev:tool": "npm run dev -w @naworo/tool",
+    "dev:data-base": "npm run dev -w @naworo/data-base",
+    "dev:user": "npm run dev -w @naworo/user",
+    "clean": "node -e \"import('node:fs').then(fs => ['dist','packages/tool/dist','packages/data-base/dist','packages/user/dist'].forEach(path => fs.rmSync(path, { recursive: true, force: true })))\"",
+    "sync-version": "node scripts/sync-version.mjs",
+    "publish:data-base": "npm publish -w @naworo/data-base --access public",
+    "publish:tool": "npm publish -w @naworo/tool --access public",
+    "publish:user": "npm publish -w @naworo/user --access public",
+    "publish:all": "npm run build && npm run publish:data-base && npm run publish:tool && npm run publish:user"
   },
-  "keywords": [
-    "naworo",
-    "framework",
-    "typescript",
-    "javascript"
-  ],
-  "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.1.1",
     "typescript": "^5.8.3"
