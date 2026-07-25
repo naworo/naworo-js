@@ -1,4 +1,4 @@
-import tool from "../packages/tool/src";
+import tool from "../packages/tool";
 import { readFile } from 'node:fs/promises';
 
 async function main(){

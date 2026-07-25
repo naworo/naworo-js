@@ -1,79 +1,73 @@
 <script>
+import style from "../../libs/uiStyle";
+
 export default {
-  name: "kt-container",
+  name: "naworo-container",
+  options: {
+    styleIsolation: "shared"
+  },
   data() {
     return {
       width: 0,
-      xs: false,
-      sm: false,
-      md: false,
-      lg: false,
-      xl: false,
-      uuid: this.$kt.util.generateUUID()
+      fontScale: "sm",
+      clazzArr: [],
     };
   },
-  computed: {},
+  props: {
+    customClass: {
+      type: [String, Object, Array],
+      default: ""
+    },
+    customStyle: {
+      type: Object,
+      default: {}
+    },
+  },
+  watch: {
+    customClass: {
+      deep: true,
+      handler() {
+        this.clazzArr = this.getClass();
+      }
+    }
+  },
   created() {
+    this.clazzArr = this.getClass();
   },
   mounted() {
-    this.uuid = this.$kt.util.generateUUID();
-    setTimeout(()=>{
-      this.$kt.style.modeCreateOn(()=>{
-        // #ifdef MP
-        uni.createSelectorQuery().in(this).select('#' + this.uuid).boundingClientRect(data => {
-          if(data && data.width){
-            let width = data.width;
-            this.width = width;
-            this.xs = width < 768;
-            this.sm = width >= 768 && width < 992;
-            this.md = width >= 992 && width < 1200;
-            this.lg = width >= 1200 && width < 1920;
-            this.xl = width >= 1920 && width < 2560;
-            this.$emit("change", {
-              xs: this.xs,
-              sm: this.sm,
-              md: this.md,
-              lg: this.lg,
-              xl: this.xl
-            });
-          }
-        }).exec();
-        // #endif
-        // #ifndef MP
-        let width = document.getElementById(this.uuid).clientWidth;
-        this.width = width;
-        this.xs = width < 768;
-        this.sm = width >= 768 && width < 992;
-        this.md = width >= 992 && width < 1200;
-        this.lg = width >= 1200 && width < 1920;
-        this.xl = width >= 1920 && width < 2560;
-        this.$emit("change", {
-          xs: this.xs,
-          sm: this.sm,
-          md: this.md,
-          lg: this.lg,
-          xl: this.xl
-        });
-        // #endif
-      });
-
-    },50);
+    style.changeOn("changeFontScale", (fontScale) => {
+      this.clazzArr = this.getClass();
+    });
   },
-  methods:{
-    isXs() {
-      return this.xs;
+  methods: {
+    getTypeClass() {
+      return `naworo-button-${this.type}`;
     },
-    isSm() {
-      return this.sm;
+    getClass(){
+      return [
+        `naworo-font-scale-${style.getFontScale()}`,
+          ...this.handleCustomClass(this.customClass)
+      ];
     },
-    isMd() {
-      return this.md;
-    },
-    isLg() {
-      return this.lg;
-    },
-    isXl() {
-      return this.xl;
+    handleCustomClass(customClass) {
+      let inClass = [];
+      if (!customClass) {
+        return inClass;
+      }
+      // 如果是json或者字符串，则转为数组
+      if (typeof customClass === "string") {
+        inClass = customClass.split(" ").filter(Boolean);
+      }
+      if (typeof customClass === "object") {
+        // 如果是数组，就直接获取
+        if (Array.isArray(customClass)) {
+          inClass = customClass.filter(Boolean);
+        }else{
+          // 如果是json，就获取值为true的key，如果是数组，就直接获取
+          inClass = Object.keys(customClass).filter(key => customClass[key]);
+        }
+      }
+      return inClass
     }
   }
 }
@@ -82,27 +76,14 @@ export default {
 <template>
   <view
       ref="container"
-      :id="uuid"
-      class="kt-container"
-      :class="{
-        'kt-container-xs': xs,
-        'kt-container-sm': sm,
-        'kt-container-md': md,
-        'kt-container-lg': lg,
-        'kt-container-xl': xl
-      }"
-      :width-size-xs="xs"
-      :width-size-sm="sm"
-      :width-size-md="md"
-      :width-size-lg="lg"
-      :width-size-xl="xl">
+      class="naworo-container"
+      :style="customStyle"
+      :class="clazzArr">
     <slot></slot>
   </view>
 </template>
 
 <style>
-.kt-container {
-  position: relative;
-  width: 100%;
+.naworo-container {
 }
 </style>

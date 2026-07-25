@@ -1,5 +1,5 @@
-import tool from "../packages/tool/src/tool";
-import type {BaseEntity} from "../packages/data-base/src/domain/BaseEntity"
+import tool from "../packages/tool";
+import type { BaseEntity } from "../packages/data-base";
 
 async function main(){
 

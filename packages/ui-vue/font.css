@@ -1,0 +1,316 @@
+/* =========================================================
+ * Naworo 字体尺寸系统
+ *
+ * 全局缩放档位：
+ * xs / sm / md / lg / xl / 2xl / 3xl
+ *
+ * 字号等级：
+ * 0：辅助小字
+ * 1：默认字号
+ * 2：较大正文
+ * 3：小标题
+ * 4：标题
+ * 5：大标题
+ * 6：页面标题
+ * 7：展示标题
+ * 8：超大展示标题
+ * ========================================================= */
+
+:root,
+page {
+    /* 默认使用 md 字体缩放档位 */
+    --naworo-font-size-0: 12px;
+    --naworo-font-size-1: 14px;
+    --naworo-font-size-2: 16px;
+    --naworo-font-size-3: 18px;
+    --naworo-font-size-4: 20px;
+    --naworo-font-size-5: 24px;
+    --naworo-font-size-6: 28px;
+    --naworo-font-size-7: 32px;
+    --naworo-font-size-8: 40px;
+
+    /* 字体族 */
+    --naworo-font-family:
+        /* iOS / macOS */
+            -apple-system,
+            BlinkMacSystemFont,
+            "SF Pro Text",
+            "SF Pro Display",
+
+                /* 鸿蒙 / 华为 */
+            "HarmonyOS Sans SC",
+            "HarmonyOS Sans",
+
+                /* 三星 */
+            "SamsungOne",
+            "One UI Sans",
+
+                /* Android 原生 */
+            "Roboto",
+            "Noto Sans CJK SC",
+            "Noto Sans SC",
+            "Noto Sans",
+
+                /* Windows / H5 */
+            "Segoe UI",
+            "Microsoft YaHei",
+
+                /* 最终回退 */
+            Arial,
+            sans-serif;
+
+    --naworo-font-family-mono: "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+    /* 字重 */
+    --naworo-font-weight-regular: 400;
+    --naworo-font-weight-medium: 500;
+    --naworo-font-weight-semibold: 600;
+    --naworo-font-weight-bold: 700;
+
+    /* 行高 */
+    --naworo-line-height-tight: 1.25;
+    --naworo-line-height-normal: 1.5;
+    --naworo-line-height-relaxed: 1.75;
+
+    /* 字间距 */
+    --naworo-letter-spacing-tight: -0.01em;
+    --naworo-letter-spacing-normal: 0;
+    --naworo-letter-spacing-wide: 0.04em;
+
+    /* 固定字号，不受 font-scale 影响 */
+    --naworo-font-size-fixed-0: 12px;
+    --naworo-font-size-fixed-1: 14px;
+    --naworo-font-size-fixed-2: 16px;
+}
+
+html,
+body,
+page {
+    font-family: var(--naworo-font-family), serif;
+    font-size: var(--naworo-font-size-1);
+    font-weight: var(--naworo-font-weight-regular);
+    line-height: var(--naworo-line-height-normal);
+    letter-spacing: var(--naworo-letter-spacing-normal);
+}
+
+page,
+view,
+text,
+button,
+input,
+textarea{
+    font-family: var(--naworo-font-family), serif;
+}
+
+/* =========================================================
+ * XS：极小字号模式
+ * 默认字号：12px
+ * ========================================================= */
+
+.naworo-font-scale-xs {
+    --naworo-font-size-0: 10px;
+    --naworo-font-size-1: 12px;
+    --naworo-font-size-2: 14px;
+    --naworo-font-size-3: 16px;
+    --naworo-font-size-4: 18px;
+    --naworo-font-size-5: 20px;
+    --naworo-font-size-6: 24px;
+    --naworo-font-size-7: 28px;
+    --naworo-font-size-8: 32px;
+}
+
+
+/* =========================================================
+ * SM：小字号模式
+ * 默认字号：13px
+ * ========================================================= */
+
+.naworo-font-scale-sm {
+    --naworo-font-size-0: 11px;
+    --naworo-font-size-1: 13px;
+    --naworo-font-size-2: 15px;
+    --naworo-font-size-3: 17px;
+    --naworo-font-size-4: 19px;
+    --naworo-font-size-5: 22px;
+    --naworo-font-size-6: 26px;
+    --naworo-font-size-7: 30px;
+    --naworo-font-size-8: 36px;
+}
+
+
+/* =========================================================
+ * MD：默认字号模式
+ * 默认字号：14px
+ * ========================================================= */
+
+.naworo-font-scale-md {
+    --naworo-font-size-0: 12px;
+    --naworo-font-size-1: 14px;
+    --naworo-font-size-2: 16px;
+    --naworo-font-size-3: 18px;
+    --naworo-font-size-4: 20px;
+    --naworo-font-size-5: 24px;
+    --naworo-font-size-6: 28px;
+    --naworo-font-size-7: 32px;
+    --naworo-font-size-8: 40px;
+}
+
+
+/* =========================================================
+ * LG：大字号模式
+ * 默认字号：15px
+ * ========================================================= */
+
+.naworo-font-scale-lg {
+    --naworo-font-size-0: 13px;
+    --naworo-font-size-1: 15px;
+    --naworo-font-size-2: 17px;
+    --naworo-font-size-3: 19px;
+    --naworo-font-size-4: 22px;
+    --naworo-font-size-5: 26px;
+    --naworo-font-size-6: 30px;
+    --naworo-font-size-7: 36px;
+    --naworo-font-size-8: 44px;
+}
+
+
+/* =========================================================
+ * XL：更大字号模式
+ * 默认字号：16px
+ * ========================================================= */
+
+.naworo-font-scale-xl {
+    --naworo-font-size-0: 14px;
+    --naworo-font-size-1: 16px;
+    --naworo-font-size-2: 18px;
+    --naworo-font-size-3: 20px;
+    --naworo-font-size-4: 24px;
+    --naworo-font-size-5: 28px;
+    --naworo-font-size-6: 32px;
+    --naworo-font-size-7: 40px;
+    --naworo-font-size-8: 48px;
+}
+
+
+/* =========================================================
+ * 2XL：超大字号模式
+ * 默认字号：18px
+ * ========================================================= */
+
+.naworo-font-scale-2xl {
+    --naworo-font-size-0: 16px;
+    --naworo-font-size-1: 18px;
+    --naworo-font-size-2: 20px;
+    --naworo-font-size-3: 22px;
+    --naworo-font-size-4: 26px;
+    --naworo-font-size-5: 30px;
+    --naworo-font-size-6: 36px;
+    --naworo-font-size-7: 44px;
+    --naworo-font-size-8: 52px;
+}
+
+
+/* =========================================================
+ * 3XL：无障碍 / 老年字号模式
+ * 默认字号：20px
+ * ========================================================= */
+
+.naworo-font-scale-3xl {
+    --naworo-font-size-0: 18px;
+    --naworo-font-size-1: 20px;
+    --naworo-font-size-2: 22px;
+    --naworo-font-size-3: 24px;
+    --naworo-font-size-4: 28px;
+    --naworo-font-size-5: 32px;
+    --naworo-font-size-6: 40px;
+    --naworo-font-size-7: 48px;
+    --naworo-font-size-8: 56px;
+}
+
+
+/* =========================================================
+ * 字号工具类
+ * ========================================================= */
+
+.font-size-0 {
+    font-size: var(--naworo-font-size-0);
+}
+
+.font-size-1 {
+    font-size: var(--naworo-font-size-1);
+}
+
+.font-size-2 {
+    font-size: var(--naworo-font-size-2);
+}
+
+.font-size-3 {
+    font-size: var(--naworo-font-size-3);
+}
+
+.font-size-4 {
+    font-size: var(--naworo-font-size-4);
+}
+
+.font-size-5 {
+    font-size: var(--naworo-font-size-5);
+}
+
+.font-size-6 {
+    font-size: var(--naworo-font-size-6);
+}
+
+.font-size-7 {
+    font-size: var(--naworo-font-size-7);
+}
+
+.font-size-8 {
+    font-size: var(--naworo-font-size-8);
+}
+
+.font-weight-regular {
+    font-weight: var(--naworo-font-weight-regular);
+}
+
+.font-weight-medium {
+    font-weight: var(--naworo-font-weight-medium);
+}
+
+.font-weight-semibold {
+    font-weight: var(--naworo-font-weight-semibold);
+}
+
+.font-weight-bold {
+    font-weight: var(--naworo-font-weight-bold);
+}
+
+.line-height-tight {
+    line-height: var(--naworo-line-height-tight);
+}
+
+.line-height-normal {
+    line-height: var(--naworo-line-height-normal);
+}
+
+.line-height-relaxed {
+    line-height: var(--naworo-line-height-relaxed);
+}
+
+.font-mono {
+    font-family: var(--naworo-font-family-mono);
+}
+
+.font-size-fixed-0 {
+    font-size: var(--naworo-font-size-fixed-0);
+}
+
+.font-size-fixed-1 {
+    font-size: var(--naworo-font-size-fixed-1);
+}
+
+.font-size-fixed-2 {
+    font-size: var(--naworo-font-size-fixed-2);
+}

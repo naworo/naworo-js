@@ -1,15 +1,12 @@
-<script lang="ts">
-import {defineComponent} from 'vue'
+const thread = {
+  /**
+   * 延迟指定时间，不阻塞 JavaScript 主线程
+   */
+  sleep(time: number): Promise<void> {
+    return new Promise(resolve => {
+      setTimeout(resolve, Math.max(0, time));
+    });
+  }
+};
 
-export default defineComponent({
-name: "index.ts"
-})
-</script>
-
-<template>
-  $END$
-</template>
-
-<style scoped>
-
-</style>
+export default thread;

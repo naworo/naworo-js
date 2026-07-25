@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@naworo-js/tool": [
+        "../tool/dist/index.d.ts"
+      ],
+      "@naworo-js/tool/*": [
+        "../tool/dist/libs/*/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "index.ts",
+    "libs/**/*.ts"
+  ]
+}

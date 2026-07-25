@@ -1,0 +1,11 @@
+.naworo-one-line-text {
+    --naworo-one-line-text-color: var(--naworo-color-text-primary);
+    --naworo-one-line-text-muted-color: var(--naworo-color-text-secondary);
+    --naworo-one-line-text-font-family: var(--naworo-font-family);
+    --naworo-one-line-text-font-size: var(--naworo-font-size-1);
+    --naworo-one-line-text-font-weight: var(--naworo-font-weight-regular);
+    --naworo-one-line-text-letter-spacing: var(--naworo-letter-spacing-normal);
+    --naworo-one-line-text-line-height: var(--naworo-line-height-normal);
+    --naworo-one-line-text-gap: 32px;
+    --naworo-one-line-text-distance: 0px;
+}

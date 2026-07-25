@@ -1,0 +1,134 @@
+
+/* =========================================================
+ * Naworo Button
+ * ========================================================= */
+.naworo-button {
+    /* 基础 */
+    --naworo-button-min-width: 88px;
+    --naworo-button-padding: 0 16px;
+    --naworo-button-border-width: 0;
+    --naworo-button-border-color: transparent;
+    --naworo-button-border-radius: 0;
+    --naworo-button-border-radius-round: 5px;
+
+    --naworo-button-font-family: var(--naworo-font-family);
+    --naworo-button-font-size: var(--naworo-font-size-1);
+    --naworo-button-font-weight: var(--naworo-font-weight-semibold);
+    --naworo-button-line-height: 1;
+    --naworo-button-letter-spacing: var(--naworo-letter-spacing-normal);
+
+    --naworo-button-transition-duration: 0.2s;
+    --naworo-button-transition-timing-function: ease;
+    --naworo-button-transition: all var(--naworo-button-transition-duration) var(--naworo-button-transition-timing-function);
+    --naworo-button-disabled-opacity: 0.55;
+
+    /* 尺寸 */
+    --naworo-button-height-xs: 26px;
+    --naworo-button-height-sm: 32px;
+    --naworo-button-height-md: 42px;
+    --naworo-button-height-lg: 48px;
+
+    --naworo-button-padding-xs: 0 6px;
+    --naworo-button-padding-sm: 0 12px;
+    --naworo-button-padding-md: var(--naworo-button-padding);
+    --naworo-button-padding-lg: 0 20px;
+
+    --naworo-button-font-size-xs: 12px;
+    --naworo-button-font-size-sm: var(--naworo-font-size-0);
+    --naworo-button-font-size-md: var(--naworo-font-size-1);
+    --naworo-button-font-size-lg: var(--naworo-font-size-2);
+
+    /* 通用状态 */
+    --naworo-button-text-color-strong: var(--naworo-color-text-primary);
+    --naworo-button-text-color-muted: var(--naworo-color-text-secondary);
+    --naworo-button-text-color-on-accent: #ffffff;
+    --naworo-button-text-color-on-primary: var(--naworo-color-text-inverse);
+    --naworo-button-plain-shadow: none;
+    --naworo-button-loading-letter-spacing: 1px;
+
+    /* 状态切换动画 */
+    --naworo-button-status-transition-duration: 0.18s;
+    --naworo-button-status-transition-timing-function: ease-out;
+    --naworo-button-status-enter-scale: 0.96;
+    --naworo-button-status-leave-duration: 0.18s;
+    --naworo-button-status-overlay-duration: 0.24s;
+    --naworo-button-status-leave-scale: 0.98;
+    --naworo-button-loading-animation-duration: 1.1s;
+    --naworo-button-loading-opacity-min: 0.45;
+    --naworo-button-status-pop-duration: 0.28s;
+    --naworo-button-status-pop-scale: 1.035;
+    --naworo-button-status-shake-duration: 0.32s;
+    --naworo-button-status-shake-distance: 3px;
+
+    /* Primary */
+    --naworo-button-primary-background: var(--naworo-color-primary-6);
+    --naworo-button-primary-border-color: transparent;
+    --naworo-button-primary-text-color: var(--naworo-button-text-color-on-primary);
+    --naworo-button-primary-shadow: 0 11px 12px rgba(37, 99, 235, 0.2);
+
+    --naworo-button-primary-plain-background: rgba(229, 231, 235, 0.08);
+    --naworo-button-primary-plain-border-color: rgba(229, 231, 235, 0.22);
+    --naworo-button-primary-plain-text-color: var(--naworo-color-primary-6);
+
+    /* Success */
+    --naworo-button-success-background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    --naworo-button-success-border-color: transparent;
+    --naworo-button-success-text-color: var(--naworo-button-text-color-on-accent);
+    --naworo-button-success-shadow: 0 11px 12px rgba(22, 163, 74, 0.2);
+
+    --naworo-button-success-plain-background: rgba(22, 163, 74, 0.12);
+    --naworo-button-success-plain-border-color: rgba(74, 222, 128, 0.28);
+    --naworo-button-success-plain-text-color: #7ee2a8;
+
+    /* Warning */
+    --naworo-button-warning-background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --naworo-button-warning-border-color: transparent;
+    --naworo-button-warning-text-color: #1f1300;
+    --naworo-button-warning-shadow: 0 11px 12px rgba(245, 158, 11, 0.2);
+
+    --naworo-button-warning-plain-background: rgba(245, 158, 11, 0.14);
+    --naworo-button-warning-plain-border-color: rgba(251, 191, 36, 0.32);
+    --naworo-button-warning-plain-text-color: #ffd27a;
+
+    /* Danger */
+    --naworo-button-danger-background: linear-gradient(135deg, #ff6b6b 0%, #ff4d6d 100%);
+    --naworo-button-danger-border-color: transparent;
+    --naworo-button-danger-text-color: var(--naworo-button-text-color-on-accent);
+    --naworo-button-danger-shadow: 0 11px 12px rgba(255, 107, 107, 0.28);
+
+    --naworo-button-danger-plain-background: rgba(255, 107, 107, 0.16);
+    --naworo-button-danger-plain-border-color: rgba(255, 140, 140, 0.34);
+    --naworo-button-danger-plain-text-color: #ffb3b3;
+
+    /* Default */
+    --naworo-button-default-background: #ffffff;
+    --naworo-button-default-border-color: #d4d4d8;
+    --naworo-button-default-text-color: var(--naworo-button-text-color-strong);
+    --naworo-button-default-shadow: none;
+}
+
+@media (prefers-color-scheme: light) {
+    .naworo-button {
+        --naworo-button-text-color-on-accent: #ffffff;
+        --naworo-button-text-color-on-primary: #ffffff;
+
+        --naworo-button-primary-plain-background: #eff6ff;
+        --naworo-button-primary-plain-border-color: #93c5fd;
+        --naworo-button-primary-plain-text-color: #2563eb;
+
+        --naworo-button-success-plain-background: #f0fdf4;
+        --naworo-button-success-plain-border-color: #86efac;
+        --naworo-button-success-plain-text-color: #16a34a;
+
+        --naworo-button-warning-plain-background: #fffbeb;
+        --naworo-button-warning-plain-border-color: #fcd34d;
+        --naworo-button-warning-plain-text-color: #d97706;
+        --naworo-button-warning-text-color: #ffffff;
+
+        --naworo-button-danger-plain-background: #fef2f2;
+        --naworo-button-danger-plain-border-color: #fca5a5;
+        --naworo-button-danger-plain-text-color: #dc2626;
+        --naworo-button-danger-background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --naworo-button-danger-shadow: 0 11px 12px rgba(239, 68, 68, 0.2);
+    }
+}

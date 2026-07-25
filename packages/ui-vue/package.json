@@ -1,0 +1,48 @@
+{
+  "name": "@naworo-js/ui-vue",
+  "version": "0.0.4",
+  "description": "Vue UI package for Naworo projects.",
+  "type": "module",
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./index.ts",
+      "default": "./index.ts"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./components/index.ts",
+      "default": "./components/index.ts"
+    },
+    "./components/*": {
+      "import": "./components/*",
+      "default": "./components/*"
+    }
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "env.d.ts",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vue-tsc -p tsconfig.json --declaration --emitDeclarationOnly",
+    "dev": "vue-tsc -p tsconfig.json --declaration --emitDeclarationOnly --watch",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "prepack": "npm --prefix ../data-base run build && npm --prefix ../tool run build && npm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.18",
+    "vue-tsc": "^3.1.0"
+  },
+  "dependencies": {
+    "@naworo-js/tool": "workspace:*"
+  }
+}

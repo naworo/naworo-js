@@ -1,0 +1,11 @@
+.naworo-popup-host {
+    --naworo-popup-z-index: 2000;
+    --naworo-popup-animation-duration: 280ms;
+    --naworo-popup-width: 500px;
+    --naworo-popup-padding: 20px;
+    --naworo-popup-radius: 18px;
+    --naworo-popup-mobile-radius: 20px;
+    --naworo-popup-background: var(--naworo-color-surface);
+    --naworo-popup-mask-color: rgba(17, 19, 24, 0.56);
+    --naworo-popup-shadow: 0 24px 60px var(--naworo-shadow-color);
+}

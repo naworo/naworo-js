@@ -2,9 +2,10 @@
 
 这个仓库现在只保留模块包发布：
 
-- `@naworo/data-base`
-- `@naworo/tool`
-- `@naworo/user`
+- `@naworo-js/data-base`
+- `@naworo-js/tool`
+- `@naworo-js/user`
+- `@naworo-js/ui-vue`
 
 规则统一为：
 
@@ -14,28 +15,36 @@
 ## 安装与导入
 
 ```bash
-npm install @naworo/tool
+npm install @naworo-js/tool
 ```
 
 ```ts
-import tool from "@naworo/tool";
-import request from "@naworo/tool/request";
+import tool from "@naworo-js/tool";
+import request from "@naworo-js/tool/request";
 ```
 
 ```bash
-npm install @naworo/data-base
+npm install @naworo-js/data-base
 ```
 
 ```ts
-import dataBase from "@naworo/data-base";
+import dataBase from "@naworo-js/data-base";
 ```
 
 ```bash
-npm install @naworo/user
+npm install @naworo-js/user
 ```
 
 ```ts
-import user from "@naworo/user";
+import user from "@naworo-js/user";
+```
+
+```bash
+npm install @naworo-js/ui-vue
+```
+
+```ts
+import uiVue from "@naworo-js/ui-vue";
 ```
 
 ## 本地开发
@@ -48,9 +57,10 @@ npm run publish:all
 也可以单独构建：
 
 ```bash
-npm run build -w @naworo/data-base
-npm run build -w @naworo/tool
-npm run build -w @naworo/user
+npm run build -w @naworo-js/data-base
+npm run build -w @naworo-js/tool
+npm run build -w @naworo-js/user
+npm run build -w @naworo-js/ui-vue
 ```
 
 ## 统一版本

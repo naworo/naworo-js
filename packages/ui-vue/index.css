@@ -1,0 +1,98 @@
+@import "./font.css";
+html,
+body{
+    margin: 0;
+}
+
+:root,
+page {
+    color-scheme: light dark;
+    /*
+     * Naworo 主色：冷调黑
+     * 7 最深，1 最浅
+     */
+
+    /* 浅色模式 */
+    --naworo-color-primary-light-7: #111318;
+    --naworo-color-primary-light-6: #1A1D23;
+    --naworo-color-primary-light-5: #2A2E36;
+    --naworo-color-primary-light-4: #454A55;
+    --naworo-color-primary-light-3: #747B88;
+    --naworo-color-primary-light-2: #A8ADB7;
+    --naworo-color-primary-light-1: #D9DCE2;
+
+    /*
+     * 深色模式
+     * 深色背景下，主色需要逐渐变亮，
+     * 不能继续把纯黑当作主要交互颜色。
+     */
+    --naworo-color-primary-dark-7: #F4F5F7;
+    --naworo-color-primary-dark-6: #E5E7EB;
+    --naworo-color-primary-dark-5: #C9CDD4;
+    --naworo-color-primary-dark-4: #9DA3AE;
+    --naworo-color-primary-dark-3: #737A87;
+    --naworo-color-primary-dark-2: #4C525D;
+    --naworo-color-primary-dark-1: #2C3038;
+
+    /*
+     * 默认先使用暗色变量，避免暗黑模式设备首帧先渲染浅色背景。
+     * 浅色模式再通过 media query 覆盖。
+     */
+    --naworo-color-primary-7: var(--naworo-color-primary-dark-7);
+    --naworo-color-primary-6: var(--naworo-color-primary-dark-6);
+    --naworo-color-primary-5: var(--naworo-color-primary-dark-5);
+    --naworo-color-primary-4: var(--naworo-color-primary-dark-4);
+    --naworo-color-primary-3: var(--naworo-color-primary-dark-3);
+    --naworo-color-primary-2: var(--naworo-color-primary-dark-2);
+    --naworo-color-primary-1: var(--naworo-color-primary-dark-1);
+
+    /*
+     * 建议额外拆分语义颜色。
+     * 不要让 primary 色阶同时承担所有职责。
+     */
+
+    /* 页面和卡片 */
+    --naworo-color-background: #0D0F12;
+    --naworo-color-surface: #15181D;
+    --naworo-color-surface-hover: #1D2128;
+
+    /* 文字 */
+    --naworo-color-text-primary: #F5F7FA;
+    --naworo-color-text-secondary: #B1B8C2;
+    --naworo-color-text-disabled: #707784;
+    --naworo-color-text-inverse: #111318;
+
+    /* 边框 */
+    --naworo-color-border: #2F353E;
+    --naworo-color-border-strong: #434A55;
+
+    /* 阴影 */
+    --naworo-shadow-color: rgba(0, 0, 0, 0.36);
+}
+
+@media (prefers-color-scheme: light) {
+    :root,
+    page {
+        --naworo-color-primary-7: var(--naworo-color-primary-light-7);
+        --naworo-color-primary-6: var(--naworo-color-primary-light-6);
+        --naworo-color-primary-5: var(--naworo-color-primary-light-5);
+        --naworo-color-primary-4: var(--naworo-color-primary-light-4);
+        --naworo-color-primary-3: var(--naworo-color-primary-light-3);
+        --naworo-color-primary-2: var(--naworo-color-primary-light-2);
+        --naworo-color-primary-1: var(--naworo-color-primary-light-1);
+
+        --naworo-color-background: #F6F7F9;
+        --naworo-color-surface: #FFFFFF;
+        --naworo-color-surface-hover: #F0F1F4;
+
+        --naworo-color-text-primary: #17191E;
+        --naworo-color-text-secondary: #656B76;
+        --naworo-color-text-disabled: #A8ADB7;
+        --naworo-color-text-inverse: #FFFFFF;
+
+        --naworo-color-border: #E2E4E9;
+        --naworo-color-border-strong: #C9CDD4;
+
+        --naworo-shadow-color: rgba(17, 19, 24, 0.12);
+    }
+}

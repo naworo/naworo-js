@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "jsx": "preserve",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "vue"
+    ]
+  },
+  "include": [
+    "index.ts",
+    "env.d.ts",
+    "libs/**/*.ts",
+    "libs/**/*.d.ts",
+    "components/**/*.ts",
+    "components/**/*.d.ts",
+    "components/**/*.vue"
+  ]
+}
