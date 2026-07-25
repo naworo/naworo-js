@@ -1,11 +1,11 @@
 import type {FontScaleEnum} from "./enums/FontScaleEnum";
-import type {IUiVueStyleService} from "./service/IUiVueStyleService";
-import {UiVueStyleServiceImpl} from "./service/impl/UiVueStyleServiceImpl";
+import type {IUiStyleService} from "./service/IUiStyleService";
+import {UiVueServiceImpl} from "./service/impl/UiVueServiceImpl";
 
-export class UiVueStyleManager implements IUiVueStyleService {
-    impl: IUiVueStyleService = new UiVueStyleServiceImpl();
+export class UiVueStyleManager implements IUiStyleService {
+    impl: IUiStyleService = new UiVueServiceImpl();
 
-    setImpl(impl: IUiVueStyleService): void {
+    setImpl(impl: IUiStyleService): void {
         this.impl = impl;
     }
 

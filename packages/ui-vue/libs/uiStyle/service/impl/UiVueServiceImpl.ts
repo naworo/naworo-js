@@ -1,8 +1,8 @@
 import tool from "@naworo-js/tool";
-import type {IUiVueStyleService} from "../IUiVueStyleService";
+import type {IUiStyleService} from "../IUiStyleService";
 import {type FontScaleEnum, FontScaleValues} from "../../enums/FontScaleEnum";
 
-export class UiVueStyleServiceImpl implements IUiVueStyleService {
+export class UiVueServiceImpl implements IUiStyleService {
 
     private isFontScale(value: string): value is FontScaleEnum {
         return FontScaleValues.includes(value as FontScaleEnum);

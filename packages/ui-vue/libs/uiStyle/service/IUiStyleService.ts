@@ -1,6 +1,6 @@
 import type {FontScaleEnum} from "../enums/FontScaleEnum";
 
-export interface IUiVueStyleService{
+export interface IUiStyleService {
 
     changeEmit(functionName: string, ...args: any[]):void;
 
