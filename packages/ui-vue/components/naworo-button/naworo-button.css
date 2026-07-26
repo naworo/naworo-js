@@ -5,6 +5,7 @@
 .naworo-button {
     /* 基础 */
     --naworo-button-min-width: 88px;
+    --naworo-button-min-width-xs: auto;
     --naworo-button-padding: 0 16px;
     --naworo-button-border-width: 0;
     --naworo-button-border-color: transparent;
@@ -23,12 +24,12 @@
     --naworo-button-disabled-opacity: 0.55;
 
     /* 尺寸 */
-    --naworo-button-height-xs: 26px;
+    --naworo-button-height-xs: 22px;
     --naworo-button-height-sm: 32px;
     --naworo-button-height-md: 42px;
     --naworo-button-height-lg: 48px;
 
-    --naworo-button-padding-xs: 0 6px;
+    --naworo-button-padding-xs: 0 4px;
     --naworo-button-padding-sm: 0 12px;
     --naworo-button-padding-md: var(--naworo-button-padding);
     --naworo-button-padding-lg: 0 20px;
@@ -64,47 +65,50 @@
     --naworo-button-primary-background: var(--naworo-color-primary-6);
     --naworo-button-primary-border-color: transparent;
     --naworo-button-primary-text-color: var(--naworo-button-text-color-on-primary);
-    --naworo-button-primary-shadow: 0 11px 12px rgba(37, 99, 235, 0.2);
+    --naworo-button-primary-shadow: none;
 
-    --naworo-button-primary-plain-background: rgba(229, 231, 235, 0.08);
-    --naworo-button-primary-plain-border-color: rgba(229, 231, 235, 0.22);
+    --naworo-button-primary-plain-background: #1f2937;
+    --naworo-button-primary-plain-border-color: #374151;
     --naworo-button-primary-plain-text-color: var(--naworo-color-primary-6);
 
     /* Success */
     --naworo-button-success-background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
     --naworo-button-success-border-color: transparent;
     --naworo-button-success-text-color: var(--naworo-button-text-color-on-accent);
-    --naworo-button-success-shadow: 0 11px 12px rgba(22, 163, 74, 0.2);
+    --naworo-button-success-shadow: none;
 
-    --naworo-button-success-plain-background: rgba(22, 163, 74, 0.12);
-    --naworo-button-success-plain-border-color: rgba(74, 222, 128, 0.28);
+    --naworo-button-success-plain-background: #14532d;
+    --naworo-button-success-plain-border-color: #16a34a;
     --naworo-button-success-plain-text-color: #7ee2a8;
 
     /* Warning */
     --naworo-button-warning-background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     --naworo-button-warning-border-color: transparent;
     --naworo-button-warning-text-color: #1f1300;
-    --naworo-button-warning-shadow: 0 11px 12px rgba(245, 158, 11, 0.2);
+    --naworo-button-warning-shadow: none;
 
-    --naworo-button-warning-plain-background: rgba(245, 158, 11, 0.14);
-    --naworo-button-warning-plain-border-color: rgba(251, 191, 36, 0.32);
+    --naworo-button-warning-plain-background: #78350f;
+    --naworo-button-warning-plain-border-color: #f59e0b;
     --naworo-button-warning-plain-text-color: #ffd27a;
 
     /* Danger */
     --naworo-button-danger-background: linear-gradient(135deg, #ff6b6b 0%, #ff4d6d 100%);
     --naworo-button-danger-border-color: transparent;
     --naworo-button-danger-text-color: var(--naworo-button-text-color-on-accent);
-    --naworo-button-danger-shadow: 0 11px 12px rgba(255, 107, 107, 0.28);
+    --naworo-button-danger-shadow: none;
 
-    --naworo-button-danger-plain-background: rgba(255, 107, 107, 0.16);
-    --naworo-button-danger-plain-border-color: rgba(255, 140, 140, 0.34);
+    --naworo-button-danger-plain-background: #7f1d1d;
+    --naworo-button-danger-plain-border-color: #ff6b6b;
     --naworo-button-danger-plain-text-color: #ffb3b3;
 
     /* Default */
-    --naworo-button-default-background: #ffffff;
-    --naworo-button-default-border-color: #d4d4d8;
+    --naworo-button-default-background: var(--naworo-color-surface-hover);
+    --naworo-button-default-border-color: var(--naworo-color-border);
     --naworo-button-default-text-color: var(--naworo-button-text-color-strong);
     --naworo-button-default-shadow: none;
+    --naworo-button-default-plain-background: transparent;
+    --naworo-button-default-plain-border-color: var(--naworo-color-border);
+    --naworo-button-default-plain-text-color: var(--naworo-button-text-color-strong);
 }
 
 @media (prefers-color-scheme: light) {
@@ -129,6 +133,12 @@
         --naworo-button-danger-plain-border-color: #fca5a5;
         --naworo-button-danger-plain-text-color: #dc2626;
         --naworo-button-danger-background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        --naworo-button-danger-shadow: 0 11px 12px rgba(239, 68, 68, 0.2);
+        --naworo-button-danger-shadow: none;
+
+        --naworo-button-default-plain-background: transparent;
+        --naworo-button-default-plain-border-color: #d4d4d8;
+        --naworo-button-default-plain-text-color: #17191E;
+        --naworo-button-default-background: #f3f4f6;
+        --naworo-button-default-shadow: none;
     }
 }

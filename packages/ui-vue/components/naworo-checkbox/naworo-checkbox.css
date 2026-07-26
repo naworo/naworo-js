@@ -1,0 +1,27 @@
+.naworo-checkbox {
+    --naworo-checkbox-size-xs: 14px;
+    --naworo-checkbox-size-sm: 16px;
+    --naworo-checkbox-size-md: 18px;
+    --naworo-checkbox-size-lg: 20px;
+
+    --naworo-checkbox-radius: 5px;
+    --naworo-checkbox-gap: 10px;
+    --naworo-checkbox-border-width: 1px;
+
+    --naworo-checkbox-border-color: var(--naworo-color-border-strong);
+    --naworo-checkbox-background: var(--naworo-color-surface);
+    --naworo-checkbox-active-background: var(--naworo-color-primary-6);
+    --naworo-checkbox-active-border-color: var(--naworo-color-primary-6);
+    --naworo-checkbox-check-color: #ffffff;
+    --naworo-checkbox-label-color: var(--naworo-color-text-primary);
+    --naworo-checkbox-desc-color: var(--naworo-color-text-secondary);
+    --naworo-checkbox-disabled-opacity: 0.5;
+    --naworo-checkbox-shadow-focus: 0 0 0 3px rgba(116, 123, 136, 0.18);
+}
+
+@media (prefers-color-scheme: light) {
+    .naworo-checkbox {
+        --naworo-checkbox-background: #ffffff;
+        --naworo-checkbox-shadow-focus: 0 0 0 3px rgba(69, 74, 85, 0.12);
+    }
+}

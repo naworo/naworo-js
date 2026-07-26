@@ -5,12 +5,12 @@ export interface IUiIconService {
     /**
      * 添加参数识别
      */
-    addIcon(icon:Icon): void;
+    addIcon(icon: Icon): void;
 
     /**
      * 批量添加参数识别
      */
-    addIcons(icons:Icon[]): void;
+    addIcons(icons: Icon[]): void;
 
     /**
      * 根据编码获取SVG
@@ -21,5 +21,7 @@ export interface IUiIconService {
      * 根据编码获取URL
      */
     getIconUrl(code: string): string;
+
+    getIcon(code: string, obj: any): string | null;
 
 }

@@ -23,6 +23,10 @@ export class UiIconManager implements IUiIconService {
         return this.impl.getIconSVG(code);
     }
 
+    getIcon(code: string, obj: any): string | null {
+        return this.impl.getIconSVG(code);
+    }
+
     getIconUrl(code: string): string {
         return this.impl.getIconUrl(code);
     }

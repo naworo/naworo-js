@@ -1,0 +1,37 @@
+.naworo-switch {
+    --naworo-switch-track-width-xs: 30px;
+    --naworo-switch-track-width-sm: 38px;
+    --naworo-switch-track-width-md: 46px;
+    --naworo-switch-track-width-lg: 54px;
+
+    --naworo-switch-track-height-xs: 18px;
+    --naworo-switch-track-height-sm: 22px;
+    --naworo-switch-track-height-md: 26px;
+    --naworo-switch-track-height-lg: 30px;
+
+    --naworo-switch-thumb-size-xs: 12px;
+    --naworo-switch-thumb-size-sm: 16px;
+    --naworo-switch-thumb-size-md: 20px;
+    --naworo-switch-thumb-size-lg: 24px;
+
+    --naworo-switch-gap: 12px;
+    --naworo-switch-radius: 999px;
+    --naworo-switch-padding: 2px;
+
+    --naworo-switch-track-off: var(--naworo-color-border-strong);
+    --naworo-switch-track-on: var(--naworo-color-primary-5);
+    --naworo-switch-thumb-bg: #ffffff;
+    --naworo-switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+    --naworo-switch-label-color: var(--naworo-color-text-primary);
+    --naworo-switch-state-color: var(--naworo-color-text-secondary);
+    --naworo-switch-disabled-opacity: 0.5;
+    --naworo-switch-focus-ring: 0 0 0 3px rgba(116, 123, 136, 0.18);
+}
+
+@media (prefers-color-scheme: light) {
+    .naworo-switch {
+        --naworo-switch-track-off: #c9cdd4;
+        --naworo-switch-track-on: #454a55;
+        --naworo-switch-focus-ring: 0 0 0 3px rgba(69, 74, 85, 0.12);
+    }
+}

@@ -25,13 +25,21 @@
           ]"
       >
       </view>
-      <button
+      <view
           class="naworo-button__content naworo-button__content--default"
           :class="[{ 'is-muted': shouldMuteDefaultContent }]"
       >
-        <slot></slot>
-      </button>
-      <button
+        <view v-if="$slots.prefix" class="naworo-button__prefix">
+          <slot name="prefix"></slot>
+        </view>
+        <view class="naworo-button__label">
+          <slot></slot>
+        </view>
+        <view v-if="$slots.suffix" class="naworo-button__suffix">
+          <slot name="suffix"></slot>
+        </view>
+      </view>
+      <view
           :key="contentVersion"
           class="naworo-button__content naworo-button__content--status"
           :class="[
@@ -51,7 +59,7 @@
         <text v-else-if="displayStatus === 'error'" class="naworo-button__status-text">
           {{ statusText }}
         </text>
-      </button>
+      </view>
     </view>
   </naworo-container>
 </template>
@@ -73,7 +81,7 @@ export default {
     },
     type: {
       type: String,
-      default: 'primary'
+      default: 'default'
     },
     size: {
       type: String,
@@ -117,6 +125,8 @@ export default {
         width: 0,
         height: 0
       },
+      measureRetryTimer: null,
+      measureRetryCount: 0,
       internalStatus: 'idle',
       displayStatus: 'idle',
       statusText: '',
@@ -149,17 +159,23 @@ export default {
     hasStatusBackground() {
       return this.displayStatus === 'success' || this.displayStatus === 'error';
     },
+    resolvedType() {
+      return this.type || 'default';
+    },
     buttonClass() {
       return [
         `uuid-${this.uuid}`,
-        `naworo-button--${this.type}`,
+        `naworo-button--${this.resolvedType}`,
         `naworo-button--${this.size}`,
         `is-status-${this.displayStatus}`,
         {
           'is-block': this.block,
           'is-plain': this.plain,
           'is-round': this.round,
-          'is-disabled': this.disabled || this.isBusy
+          'is-disabled': this.disabled,
+          'is-busy': this.isBusy,
+          'has-prefix': !!this.$slots.prefix,
+          'has-suffix': !!this.$slots.suffix
         },
         this.customClass
       ];
@@ -204,9 +220,11 @@ export default {
   },
   beforeUnmount() {
     this.clearStatusTimer();
+    this.clearMeasureRetryTimer();
   },
   beforeDestroy() {
     this.clearStatusTimer();
+    this.clearMeasureRetryTimer();
   },
   methods: {
     clearStatusTimer() {
@@ -217,6 +235,12 @@ export default {
       if (this.returnTimer) {
         clearTimeout(this.returnTimer);
         this.returnTimer = null;
+      }
+    },
+    clearMeasureRetryTimer() {
+      if (this.measureRetryTimer) {
+        clearTimeout(this.measureRetryTimer);
+        this.measureRetryTimer = null;
       }
     },
     restartContentAnimation() {
@@ -298,10 +322,9 @@ export default {
       this.$emit('click', event);
     },
     async getContainerStyle() {
-      console.log(!!this.customStyle)
+      this.clearMeasureRetryTimer();
 
       const inSetWidth = (width) => {
-
         if (this.customStyle?.width && this.customStyle.width.indexOf("%") > -1) {
           return this.customStyle.width;
         }
@@ -315,24 +338,45 @@ export default {
         return height;
       };
 
+      if (tool.adaptation.isUniapp()) {
+        uni.createSelectorQuery()
+            .in(this)
+            .select(".uuid-" + this.uuid)
+            .boundingClientRect((data) => {
+              if (data && data.width) {
+                this.containerStyle.width = inSetWidth(data.width + "px");
+                this.containerStyle.height = inSetHeight(data.height + "px");
+                this.measureRetryCount = 0;
+                return;
+              }
 
-      for (let i = 0; i < 100; i++) {
-        if (tool.adaptation.isUniapp()) {
-          uni.createSelectorQuery().in(this).select(".uuid-" + this.uuid).boundingClientRect(data => {
-            if (data && data.width) {
-              this.containerStyle.width = inSetWidth(data.width + "px");
-              this.containerStyle.height = inSetHeight(data.height + "px");
+              if (this.measureRetryCount >= 6) {
+                return;
+              }
 
-            }
-          }).exec();
-        } else {
-          const element = document.getElementsByClassName("uuid-" + this.uuid)[0];
-          if (element) {
-            this.containerStyle.width = inSetWidth(element.offsetWidth + "px");
-            this.containerStyle.height = inSetHeight(element.offsetHeight + "px");
-          }
-        }
-        await tool.thread.sleep(10);
+              this.measureRetryCount += 1;
+              this.measureRetryTimer = setTimeout(() => {
+                this.measureRetryTimer = null;
+                this.getContainerStyle();
+              }, 32);
+            })
+            .exec();
+        return;
+      }
+
+      const element = typeof document !== "undefined"
+          ? document.getElementsByClassName("uuid-" + this.uuid)[0]
+          : null;
+      if (element) {
+        this.containerStyle.width = inSetWidth(element.offsetWidth + "px");
+        this.containerStyle.height = inSetHeight(element.offsetHeight + "px");
+        this.measureRetryCount = 0;
+      } else if (this.measureRetryCount < 6) {
+        this.measureRetryCount += 1;
+        this.measureRetryTimer = setTimeout(() => {
+          this.measureRetryTimer = null;
+          this.getContainerStyle();
+        }, 32);
       }
     }
   }
@@ -343,10 +387,12 @@ export default {
 @import "./naworo-button.css";
 
 .naworo-button {
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   box-sizing: border-box;
   min-width: var(--naworo-button-min-width);
   padding: var(--naworo-button-padding);
@@ -359,6 +405,7 @@ export default {
   line-height: var(--naworo-button-line-height);
   letter-spacing: var(--naworo-button-letter-spacing);
   color: inherit;
+  cursor: pointer;
   transition: color var(--naworo-button-transition-duration) var(--naworo-button-transition-timing-function),
   border-color var(--naworo-button-transition-duration) var(--naworo-button-transition-timing-function),
   box-shadow var(--naworo-button-transition-duration) var(--naworo-button-transition-timing-function),
@@ -367,26 +414,48 @@ export default {
 }
 
 .naworo-button__content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   max-width: 100%;
-  width: 100%;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
   transition: opacity var(--naworo-button-status-transition-duration)
   var(--naworo-button-status-transition-timing-function);
   border: none;
+  outline: none;
   background-color: transparent;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
   color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  box-sizing: border-box;
 }
 
 .naworo-button__content--default {
+  position: relative;
+  z-index: 1;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.naworo-button__label,
+.naworo-button__prefix,
+.naworo-button__suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.naworo-button__label {
   white-space: nowrap;
 }
 
@@ -400,6 +469,8 @@ export default {
   right: 0;
   bottom: 0;
   left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 2;
   opacity: 0;
   pointer-events: none;
@@ -463,9 +534,15 @@ export default {
 
 .naworo-button.is-disabled {
   opacity: var(--naworo-button-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.naworo-button.is-busy {
+  cursor: not-allowed;
 }
 
 .naworo-button--xs {
+  min-width: var(--naworo-button-min-width-xs);
   height: var(--naworo-button-height-xs);
   padding: var(--naworo-button-padding-xs);
   font-size: var(--naworo-button-font-size-xs);
@@ -519,6 +596,7 @@ export default {
 
 .naworo-button--default {
   background: var(--naworo-button-default-background);
+  border-width: 1px;
   border-color: var(--naworo-button-default-border-color);
   color: var(--naworo-button-default-text-color);
   box-shadow: var(--naworo-button-default-shadow);
@@ -557,6 +635,13 @@ export default {
   background: var(--naworo-button-danger-plain-background);
   border-color: var(--naworo-button-danger-plain-border-color);
   color: var(--naworo-button-danger-plain-text-color);
+  box-shadow: var(--naworo-button-plain-shadow);
+}
+
+.naworo-button.is-plain.naworo-button--default {
+  background: var(--naworo-button-default-plain-background);
+  border-color: var(--naworo-button-default-plain-border-color);
+  color: var(--naworo-button-default-plain-text-color);
   box-shadow: var(--naworo-button-plain-shadow);
 }
 

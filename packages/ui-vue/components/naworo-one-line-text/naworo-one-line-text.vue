@@ -47,7 +47,6 @@
 
 <script>
 import tool from "@naworo-js/tool";
-import style from "../../libs/uiStyle";
 import NaworoContainer from "../naworo-container/naworo-container.vue";
 
 function createUid() {
@@ -112,7 +111,8 @@ export default {
       textWidth: 0,
       isReady: false,
       measureTimer: null,
-      resizeHandler: null
+      resizeHandler: null,
+      measureRetryCount: 0
     };
   },
   computed: {
@@ -174,7 +174,6 @@ export default {
   mounted() {
     this.scheduleMeasure();
     this.bindResize();
-    style.changeOn("changeFontScale", this.handleFontScaleChange);
   },
   beforeUnmount() {
     this.cleanup();
@@ -222,6 +221,7 @@ export default {
     },
     scheduleMeasure() {
       this.isReady = false;
+      this.measureRetryCount = 0;
 
       if (this.measureTimer) {
         clearTimeout(this.measureTimer);
@@ -239,21 +239,46 @@ export default {
           return;
         }
 
-        const query = uni.createSelectorQuery().in(this);
-        query.select(`.${this.viewportClass}`).boundingClientRect();
-        query.select(`.${this.measureClass}`).boundingClientRect();
-        query.exec((result = []) => {
-          const viewportRect = result[0];
-          const measureRect = result[1];
-
-          if (viewportRect && measureRect) {
-            this.applyMeasureResult(viewportRect.width, measureRect.width);
-            return;
-          }
-
-          this.measureForH5Fallback();
-        });
+        this.measureForUniapp();
       });
+    },
+    measureForUniapp() {
+      const query = uni.createSelectorQuery().in(this);
+
+      query
+          .select(`.${this.viewportClass}`)
+          .boundingClientRect((viewportRect) => {
+            if (!viewportRect) {
+              this.retryMeasureForUniapp();
+              return;
+            }
+
+            uni.createSelectorQuery()
+                .in(this)
+                .select(`.${this.measureClass}`)
+                .boundingClientRect((measureRect) => {
+                  if (!measureRect) {
+                    this.retryMeasureForUniapp();
+                    return;
+                  }
+
+                  this.applyMeasureResult(viewportRect.width, measureRect.width);
+                })
+                .exec();
+          })
+          .exec();
+    },
+    retryMeasureForUniapp() {
+      if (this.measureRetryCount >= 6) {
+        this.applyMeasureResult(0, 0);
+        return;
+      }
+
+      this.measureRetryCount += 1;
+      this.measureTimer = setTimeout(() => {
+        this.measureTimer = null;
+        this.measure();
+      }, 32);
     },
     measureForH5Fallback() {
       if (typeof document === "undefined") {
@@ -273,6 +298,7 @@ export default {
       this.viewportWidth = Number(viewportWidth) || 0;
       this.textWidth = Number(textWidth) || 0;
       this.isReady = true;
+      this.measureRetryCount = 0;
     }
   }
 };

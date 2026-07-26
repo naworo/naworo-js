@@ -17,6 +17,8 @@
       "import": "./components/index.ts",
       "default": "./components/index.ts"
     },
+    "./index.css": "./index.css",
+    "./font.css": "./font.css",
     "./components/*": {
       "import": "./components/*",
       "default": "./components/*"

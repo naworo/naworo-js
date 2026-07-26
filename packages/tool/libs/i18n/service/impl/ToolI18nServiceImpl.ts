@@ -3,7 +3,7 @@ import type { Dictionary } from "@naworo-js/data-base/domain/Dictionary";
 import type { I18nDomain } from "@naworo-js/data-base/domain/I18nDomain";
 import type {IToolI18nService} from "../IToolI18nService"
 import adaptation from "../../../adaptation";
-import {storage} from "../../../index";
+import storage from "../../../storage";
 
 let isUniapp = adaptation.isUniapp();
 

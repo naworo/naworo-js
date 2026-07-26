@@ -1,14 +1,25 @@
 import type { App } from "vue";
-import { NaworoButton, NaworoOneLineText, NaworoPopup } from "./components";
+import { NaworoButton, KtInput, NaworoCheckbox, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch } from "./components";
+
+const components = [
+    ["NaworoButton", "naworo-button", NaworoButton],
+    ["KtInput", "kt-input", KtInput],
+    ["NaworoCheckbox", "naworo-checkbox", NaworoCheckbox],
+    ["NaworoIcon", "naworo-icon", NaworoIcon],
+    ["NaworoOneLineText", "naworo-one-line-text", NaworoOneLineText],
+    ["NaworoPopup", "naworo-popup", NaworoPopup],
+    ["NaworoSwitch", "naworo-switch", NaworoSwitch]
+] as const;
 
 const uiVue = {
     install(app: App): void {
-        app.component("NaworoButton", NaworoButton);
-        app.component("NaworoOneLineText", NaworoOneLineText);
-        app.component("NaworoPopup", NaworoPopup);
+        components.forEach(([pascalName, kebabName, component]) => {
+            app.component(pascalName, component);
+            app.component(kebabName, component);
+        });
     }
 };
 
-export { NaworoButton, NaworoOneLineText, NaworoPopup };
+export { NaworoButton, KtInput, NaworoCheckbox, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch };
 
 export default uiVue;
