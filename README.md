@@ -5,6 +5,7 @@
 - `@naworo-js/data-base`
 - `@naworo-js/tool`
 - `@naworo-js/user`
+- `@naworo-js/ui-js`
 - `@naworo-js/ui-vue`
 
 规则统一为：
@@ -47,6 +48,15 @@ npm install @naworo-js/ui-vue
 import uiVue from "@naworo-js/ui-vue";
 ```
 
+```bash
+npm install @naworo-js/ui-js
+```
+
+```ts
+import uiJs from "@naworo-js/ui-js";
+import uiStyle from "@naworo-js/ui-js/uiStyle";
+```
+
 ## 本地开发
 
 ```bash
@@ -60,6 +70,7 @@ npm run publish:all
 npm run build -w @naworo-js/data-base
 npm run build -w @naworo-js/tool
 npm run build -w @naworo-js/user
+npm run build -w @naworo-js/ui-js
 npm run build -w @naworo-js/ui-vue
 ```
 

@@ -1,5 +1,5 @@
 <script>
-import style from "../../libs/uiStyle";
+import {uiStyle} from "@naworo-js/ui-js";
 
 export default {
   name: "naworo-container",
@@ -35,7 +35,7 @@ export default {
     this.clazzArr = this.getClass();
   },
   mounted() {
-    style.changeOn("changeFontScale", (fontScale) => {
+    uiStyle.changeOn( () => {
       this.clazzArr = this.getClass();
     });
   },
@@ -45,7 +45,7 @@ export default {
     },
     getClass(){
       return [
-        `naworo-font-scale-${style.getFontScale()}`,
+        `naworo-font-scale-${uiStyle.getFontScale()}`,
           ...this.handleCustomClass(this.customClass)
       ];
     },

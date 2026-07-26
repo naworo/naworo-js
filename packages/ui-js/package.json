@@ -1,0 +1,34 @@
+{
+  "name": "@naworo-js/ui-js",
+  "version": "0.0.4",
+  "description": "JavaScript UI package for Naworo projects.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./uiStyle": {
+      "types": "./dist/libs/uiStyle/index.d.ts",
+      "import": "./dist/libs/uiStyle/index.js",
+      "default": "./dist/libs/uiStyle/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "prepack": "npm --prefix ../data-base run build && npm --prefix ../tool run build && npm run build"
+  },
+  "dependencies": {
+    "@naworo-js/tool": "workspace:*"
+  }
+}

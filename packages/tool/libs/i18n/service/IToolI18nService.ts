@@ -5,6 +5,21 @@ import type { I18nDomain } from "@naworo-js/data-base/domain/I18nDomain";
 export interface IToolI18nService {
 
     /**
+     * 添加语言编码兼容识别
+     * 有时候有些编码会存在多个翻译，比如 zh 应当识别成 zh_CN、de_DE 应当识别成 de
+     * 主要用来处理语言编码的兼容性
+     * @param languageCode 语言编码
+     * @param languageCodeToBeAdded 添加的编码
+     * @description 添加语言编码兼容识别
+     */
+    addLanguageCodeCompatibility(languageCode: string, languageCodeToBeAdded: string): void;
+
+    /**
+     * 获取语言兼容后的语言编码
+     */
+    getLanguageCodeCompatibility(languageCode: string): string;
+
+    /**
      * 获取当前语言编码
      */
     getCurrentLanguageCode(): string;

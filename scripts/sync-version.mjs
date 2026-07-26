@@ -27,6 +27,10 @@ const packageConfigs = [
         updateDependencies: true
     },
     {
+        file: path.join(rootDir, "packages/ui-js/package.json"),
+        updateDependencies: true
+    },
+    {
         file: path.join(rootDir, "packages/ui-vue/package.json"),
         updateDependencies: true
     }
@@ -36,6 +40,7 @@ const internalPackages = new Set([
     "@naworo-js/data-base",
     "@naworo-js/tool",
     "@naworo-js/user",
+    "@naworo-js/ui-js",
     "@naworo-js/ui-vue"
 ]);
 

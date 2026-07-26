@@ -6,18 +6,20 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @naworo-js/data-base && npm run build -w @naworo-js/tool && npm run build -w @naworo-js/user && npm run build -w @naworo-js/ui-vue",
+    "build": "npm run build -w @naworo-js/data-base && npm run build -w @naworo-js/tool && npm run build -w @naworo-js/user && npm run build -w @naworo-js/ui-js && npm run build -w @naworo-js/ui-vue",
     "dev:tool": "npm run dev -w @naworo-js/tool",
     "dev:data-base": "npm run dev -w @naworo-js/data-base",
     "dev:user": "npm run dev -w @naworo-js/user",
+    "dev:ui-js": "npm run dev -w @naworo-js/ui-js",
     "dev:ui-vue": "npm run dev -w @naworo-js/ui-vue",
-    "clean": "node -e \"import('node:fs').then(fs => ['dist','packages/tool/dist','packages/data-base/dist','packages/user/dist','packages/ui-vue/dist'].forEach(path => fs.rmSync(path, { recursive: true, force: true })))\"",
+    "clean": "node -e \"import('node:fs').then(fs => ['dist','packages/tool/dist','packages/data-base/dist','packages/user/dist','packages/ui-js/dist','packages/ui-vue/dist'].forEach(path => fs.rmSync(path, { recursive: true, force: true })))\"",
     "sync-version": "node scripts/sync-version.mjs",
     "publish:data-base": "pnpm --filter @naworo-js/data-base publish --access public --no-git-checks",
     "publish:tool": "pnpm --filter @naworo-js/tool publish --access public --no-git-checks",
     "publish:user": "pnpm --filter @naworo-js/user publish --access public --no-git-checks",
+    "publish:ui-js": "pnpm --filter @naworo-js/ui-js publish --access public --no-git-checks",
     "publish:ui-vue": "pnpm --filter @naworo-js/ui-vue publish --access public --no-git-checks",
-    "publish:all": "npm run build && npm run publish:data-base && npm run publish:tool && npm run publish:user && npm run publish:ui-vue"
+    "publish:all": "npm run build && npm run publish:data-base && npm run publish:tool && npm run publish:user && npm run publish:ui-js && npm run publish:ui-vue"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

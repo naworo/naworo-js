@@ -12,6 +12,14 @@ class I18nManager implements IToolI18nService {
         this.impl = impl;
     }
 
+    addLanguageCodeCompatibility(languageCode: string, languageCodeToBeAdded: string) {
+        this.impl.addLanguageCodeCompatibility(languageCode,languageCodeToBeAdded);
+    }
+
+    getLanguageCodeCompatibility(languageCode: string): string {
+        return this.impl.getLanguageCodeCompatibility(languageCode);
+    }
+
     getCurrentLanguageCode(): string {
         return this.impl.getCurrentLanguageCode();
     }

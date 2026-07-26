@@ -23,11 +23,20 @@ importers:
         specifier: workspace:*
         version: link:../data-base
 
+  packages/ui-js:
+    dependencies:
+      '@naworo-js/tool':
+        specifier: workspace:*
+        version: link:../tool
+
   packages/ui-vue:
     dependencies:
       '@naworo-js/tool':
         specifier: workspace:*
         version: link:../tool
+      '@naworo-js/ui-js':
+        specifier: workspace:*
+        version: link:../ui-js
     devDependencies:
       vue:
         specifier: ^3.5.18
