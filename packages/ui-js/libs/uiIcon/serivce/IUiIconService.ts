@@ -20,7 +20,7 @@ export interface IUiIconService {
     /**
      * 根据编码获取URL
      */
-    getIconUrl(code: string): string;
+    getIconUrl(code: string, obj: any): string;
 
     getIcon(code: string, obj: any): string | null;
 

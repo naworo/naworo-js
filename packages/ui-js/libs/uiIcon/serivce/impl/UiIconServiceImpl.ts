@@ -32,7 +32,7 @@ export class UiIconServiceImpl implements IUiIconService{
         return this.icons[code]?.svg || "";
     }
 
-    getIconUrl(code: string): string {
+    getIconUrl(code: string, obj: any): string {
         return this.icons[code]?.url || "";
     }
 

@@ -4,18 +4,14 @@
       :class="iconClass"
       :style="iconStyle"
   >
-    <component
-        v-if="rendersAsUrl"
-        :is="imageTag"
-        class="naworo-icon__image"
-        :src="iconUrl"
-        v-bind="imageProps"
-    />
     <view
-        v-else
+        v-if="!isUniapp"
         class="naworo-icon__html"
         v-html="svgMarkup"
     ></view>
+    <view v-else class="naworo-icon__html">
+      <image :src="iconUrl"></image>
+    </view>
   </view>
 </template>
 
@@ -26,7 +22,7 @@ import tool from "@naworo-js/tool";
 export default {
   name: "naworo-icon",
   props: {
-    name: {
+    code: {
       type: String,
       required: true
     },
@@ -49,38 +45,25 @@ export default {
       }
     }
   },
+  data() {
+    return {
+      isUniapp: false,
+      iconUrl: ""
+    };
+  },
+  created() {
+    this.isUniapp = tool.adaptation.isUniapp();
+    if(this.isUniapp){
+      // 必须得用项目中设置了全局的$uiJs获取
+      this.iconUrl = this.$uiJs?.uiIcon.getIconUrl(this.code,{
+        size: this.size,
+        color: this.color
+      });
+    }
+  },
   computed: {
-    iconContent() {
-      return uiJs.uiIcon.getIcon(this.name, {
-        size: this.resolvedSize,
-        color: this.color,
-        customClass: this.customClass,
-        customStyle: this.customStyle
-      }) || "";
-    },
-    normalizedIconContent() {
-      return typeof this.iconContent === "string" ? this.iconContent.trim() : "";
-    },
-    rendersAsUrl() {
-      return !!this.normalizedIconContent && !this.normalizedIconContent.startsWith("<svg");
-    },
-    isUniappEnvironment() {
-      return tool.adaptation.isUniapp();
-    },
-    imageTag() {
-      return this.isUniappEnvironment ? "image" : "img";
-    },
-    imageProps() {
-      return this.isUniappEnvironment ? { mode: "aspectFit" } : { alt: this.name };
-    },
-    iconUrl() {
-      if (this.rendersAsUrl) {
-        return this.normalizedIconContent;
-      }
-      return uiJs.uiIcon.getIconUrl(this.name) || "";
-    },
     svgMarkup() {
-      return this.rendersAsUrl ? "" : this.iconContent;
+      return uiJs.uiIcon.getIconSVG(this.code) || "";
     },
     resolvedSize() {
       if (typeof this.size === "number") {
@@ -130,12 +113,6 @@ export default {
 
 .naworo-icon__html {
   display: inline-flex;
-  width: 100%;
-  height: 100%;
-}
-
-.naworo-icon__image {
-  display: block;
   width: 100%;
   height: 100%;
 }
