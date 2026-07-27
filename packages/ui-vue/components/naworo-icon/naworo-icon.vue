@@ -10,7 +10,13 @@
         v-html="svgMarkup"
     ></view>
     <view v-else class="naworo-icon__html">
-      <image :src="iconUrl"></image>
+      <image
+          mode="aspectFill"
+          :style="{
+            width: resolvedSize,
+            height: resolvedSize
+          }"
+          :src="iconUrl"></image>
     </view>
   </view>
 </template>

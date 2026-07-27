@@ -72,34 +72,34 @@
     --naworo-button-primary-plain-text-color: var(--naworo-color-primary-6);
 
     /* Success */
-    --naworo-button-success-background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    --naworo-button-success-background: linear-gradient(135deg, var(--naworo-color-success-5) 0%, var(--naworo-color-success-6) 100%);
     --naworo-button-success-border-color: transparent;
     --naworo-button-success-text-color: var(--naworo-button-text-color-on-accent);
     --naworo-button-success-shadow: none;
 
-    --naworo-button-success-plain-background: #14532d;
-    --naworo-button-success-plain-border-color: #16a34a;
-    --naworo-button-success-plain-text-color: #7ee2a8;
+    --naworo-button-success-plain-background: var(--naworo-color-success-1);
+    --naworo-button-success-plain-border-color: var(--naworo-color-success-5);
+    --naworo-button-success-plain-text-color: var(--naworo-color-success-7);
 
     /* Warning */
-    --naworo-button-warning-background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --naworo-button-warning-background: linear-gradient(135deg, var(--naworo-color-warning-4) 0%, var(--naworo-color-warning-5) 100%);
     --naworo-button-warning-border-color: transparent;
     --naworo-button-warning-text-color: #1f1300;
     --naworo-button-warning-shadow: none;
 
-    --naworo-button-warning-plain-background: #78350f;
-    --naworo-button-warning-plain-border-color: #f59e0b;
-    --naworo-button-warning-plain-text-color: #ffd27a;
+    --naworo-button-warning-plain-background: var(--naworo-color-warning-1);
+    --naworo-button-warning-plain-border-color: var(--naworo-color-warning-4);
+    --naworo-button-warning-plain-text-color: var(--naworo-color-warning-6);
 
     /* Danger */
-    --naworo-button-danger-background: linear-gradient(135deg, #ff6b6b 0%, #ff4d6d 100%);
+    --naworo-button-danger-background: linear-gradient(135deg, var(--naworo-color-danger-4) 0%, var(--naworo-color-danger-3) 100%);
     --naworo-button-danger-border-color: transparent;
     --naworo-button-danger-text-color: var(--naworo-button-text-color-on-accent);
     --naworo-button-danger-shadow: none;
 
-    --naworo-button-danger-plain-background: #7f1d1d;
-    --naworo-button-danger-plain-border-color: #ff6b6b;
-    --naworo-button-danger-plain-text-color: #ffb3b3;
+    --naworo-button-danger-plain-background: var(--naworo-color-danger-1);
+    --naworo-button-danger-plain-border-color: var(--naworo-color-danger-4);
+    --naworo-button-danger-plain-text-color: var(--naworo-color-danger-7);
 
     /* Default */
     --naworo-button-default-background: var(--naworo-color-surface-hover);
@@ -120,19 +120,19 @@
         --naworo-button-primary-plain-border-color: #93c5fd;
         --naworo-button-primary-plain-text-color: #2563eb;
 
-        --naworo-button-success-plain-background: #f0fdf4;
-        --naworo-button-success-plain-border-color: #86efac;
-        --naworo-button-success-plain-text-color: #16a34a;
+        --naworo-button-success-plain-background: var(--naworo-color-success-1);
+        --naworo-button-success-plain-border-color: var(--naworo-color-success-3);
+        --naworo-button-success-plain-text-color: var(--naworo-color-success-5);
 
-        --naworo-button-warning-plain-background: #fffbeb;
-        --naworo-button-warning-plain-border-color: #fcd34d;
-        --naworo-button-warning-plain-text-color: #d97706;
+        --naworo-button-warning-plain-background: var(--naworo-color-warning-1);
+        --naworo-button-warning-plain-border-color: var(--naworo-color-warning-3);
+        --naworo-button-warning-plain-text-color: var(--naworo-color-warning-5);
         --naworo-button-warning-text-color: #ffffff;
 
-        --naworo-button-danger-plain-background: #fef2f2;
-        --naworo-button-danger-plain-border-color: #fca5a5;
-        --naworo-button-danger-plain-text-color: #dc2626;
-        --naworo-button-danger-background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --naworo-button-danger-plain-background: var(--naworo-color-danger-1);
+        --naworo-button-danger-plain-border-color: var(--naworo-color-danger-3);
+        --naworo-button-danger-plain-text-color: var(--naworo-color-danger-5);
+        --naworo-button-danger-background: linear-gradient(135deg, var(--naworo-color-danger-4) 0%, var(--naworo-color-danger-5) 100%);
         --naworo-button-danger-shadow: none;
 
         --naworo-button-default-plain-background: transparent;

@@ -28,7 +28,10 @@
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
     "prepack": "npm --prefix ../data-base run build && npm --prefix ../tool run build && npm run build"
   },
-  "dependencies": {
+  "peerDependencies": {
+    "@naworo-js/tool": "workspace:*"
+  },
+  "devDependencies": {
     "@naworo-js/tool": "workspace:*"
   }
 }

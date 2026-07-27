@@ -21,6 +21,30 @@ page {
     --naworo-color-primary-light-2: #A8ADB7;
     --naworo-color-primary-light-1: #D9DCE2;
 
+    --naworo-color-success-light-7: #14532D;
+    --naworo-color-success-light-6: #15803D;
+    --naworo-color-success-light-5: #16A34A;
+    --naworo-color-success-light-4: #22C55E;
+    --naworo-color-success-light-3: #86EFAC;
+    --naworo-color-success-light-2: #BBF7D0;
+    --naworo-color-success-light-1: #F0FDF4;
+
+    --naworo-color-warning-light-7: #78350F;
+    --naworo-color-warning-light-6: #B45309;
+    --naworo-color-warning-light-5: #D97706;
+    --naworo-color-warning-light-4: #F59E0B;
+    --naworo-color-warning-light-3: #FCD34D;
+    --naworo-color-warning-light-2: #FDE68A;
+    --naworo-color-warning-light-1: #FFFBEB;
+
+    --naworo-color-danger-light-7: #7F1D1D;
+    --naworo-color-danger-light-6: #B91C1C;
+    --naworo-color-danger-light-5: #DC2626;
+    --naworo-color-danger-light-4: #EF4444;
+    --naworo-color-danger-light-3: #FCA5A5;
+    --naworo-color-danger-light-2: #FECACA;
+    --naworo-color-danger-light-1: #FEF2F2;
+
     /*
      * 深色模式
      * 深色背景下，主色需要逐渐变亮，
@@ -34,6 +58,30 @@ page {
     --naworo-color-primary-dark-2: #4C525D;
     --naworo-color-primary-dark-1: #2C3038;
 
+    --naworo-color-success-dark-7: #F0FDF4;
+    --naworo-color-success-dark-6: #BBF7D0;
+    --naworo-color-success-dark-5: #86EFAC;
+    --naworo-color-success-dark-4: #4ADE80;
+    --naworo-color-success-dark-3: #22C55E;
+    --naworo-color-success-dark-2: #15803D;
+    --naworo-color-success-dark-1: #14532D;
+
+    --naworo-color-warning-dark-7: #FFF7ED;
+    --naworo-color-warning-dark-6: #FED7AA;
+    --naworo-color-warning-dark-5: #FDBA74;
+    --naworo-color-warning-dark-4: #F59E0B;
+    --naworo-color-warning-dark-3: #D97706;
+    --naworo-color-warning-dark-2: #B45309;
+    --naworo-color-warning-dark-1: #78350F;
+
+    --naworo-color-danger-dark-7: #FEF2F2;
+    --naworo-color-danger-dark-6: #FECACA;
+    --naworo-color-danger-dark-5: #FCA5A5;
+    --naworo-color-danger-dark-4: #F87171;
+    --naworo-color-danger-dark-3: #EF4444;
+    --naworo-color-danger-dark-2: #DC2626;
+    --naworo-color-danger-dark-1: #7F1D1D;
+
     /*
      * 默认先使用暗色变量，避免暗黑模式设备首帧先渲染浅色背景。
      * 浅色模式再通过 media query 覆盖。
@@ -45,6 +93,30 @@ page {
     --naworo-color-primary-3: var(--naworo-color-primary-dark-3);
     --naworo-color-primary-2: var(--naworo-color-primary-dark-2);
     --naworo-color-primary-1: var(--naworo-color-primary-dark-1);
+
+    --naworo-color-success-7: var(--naworo-color-success-dark-7);
+    --naworo-color-success-6: var(--naworo-color-success-dark-6);
+    --naworo-color-success-5: var(--naworo-color-success-dark-5);
+    --naworo-color-success-4: var(--naworo-color-success-dark-4);
+    --naworo-color-success-3: var(--naworo-color-success-dark-3);
+    --naworo-color-success-2: var(--naworo-color-success-dark-2);
+    --naworo-color-success-1: var(--naworo-color-success-dark-1);
+
+    --naworo-color-warning-7: var(--naworo-color-warning-dark-7);
+    --naworo-color-warning-6: var(--naworo-color-warning-dark-6);
+    --naworo-color-warning-5: var(--naworo-color-warning-dark-5);
+    --naworo-color-warning-4: var(--naworo-color-warning-dark-4);
+    --naworo-color-warning-3: var(--naworo-color-warning-dark-3);
+    --naworo-color-warning-2: var(--naworo-color-warning-dark-2);
+    --naworo-color-warning-1: var(--naworo-color-warning-dark-1);
+
+    --naworo-color-danger-7: var(--naworo-color-danger-dark-7);
+    --naworo-color-danger-6: var(--naworo-color-danger-dark-6);
+    --naworo-color-danger-5: var(--naworo-color-danger-dark-5);
+    --naworo-color-danger-4: var(--naworo-color-danger-dark-4);
+    --naworo-color-danger-3: var(--naworo-color-danger-dark-3);
+    --naworo-color-danger-2: var(--naworo-color-danger-dark-2);
+    --naworo-color-danger-1: var(--naworo-color-danger-dark-1);
 
     /*
      * 建议额外拆分语义颜色。
@@ -80,6 +152,30 @@ page {
         --naworo-color-primary-3: var(--naworo-color-primary-light-3);
         --naworo-color-primary-2: var(--naworo-color-primary-light-2);
         --naworo-color-primary-1: var(--naworo-color-primary-light-1);
+
+        --naworo-color-success-7: var(--naworo-color-success-light-7);
+        --naworo-color-success-6: var(--naworo-color-success-light-6);
+        --naworo-color-success-5: var(--naworo-color-success-light-5);
+        --naworo-color-success-4: var(--naworo-color-success-light-4);
+        --naworo-color-success-3: var(--naworo-color-success-light-3);
+        --naworo-color-success-2: var(--naworo-color-success-light-2);
+        --naworo-color-success-1: var(--naworo-color-success-light-1);
+
+        --naworo-color-warning-7: var(--naworo-color-warning-light-7);
+        --naworo-color-warning-6: var(--naworo-color-warning-light-6);
+        --naworo-color-warning-5: var(--naworo-color-warning-light-5);
+        --naworo-color-warning-4: var(--naworo-color-warning-light-4);
+        --naworo-color-warning-3: var(--naworo-color-warning-light-3);
+        --naworo-color-warning-2: var(--naworo-color-warning-light-2);
+        --naworo-color-warning-1: var(--naworo-color-warning-light-1);
+
+        --naworo-color-danger-7: var(--naworo-color-danger-light-7);
+        --naworo-color-danger-6: var(--naworo-color-danger-light-6);
+        --naworo-color-danger-5: var(--naworo-color-danger-light-5);
+        --naworo-color-danger-4: var(--naworo-color-danger-light-4);
+        --naworo-color-danger-3: var(--naworo-color-danger-light-3);
+        --naworo-color-danger-2: var(--naworo-color-danger-light-2);
+        --naworo-color-danger-1: var(--naworo-color-danger-light-1);
 
         --naworo-color-background: #F6F7F9;
         --naworo-color-surface: #FFFFFF;

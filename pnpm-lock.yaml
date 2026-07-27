@@ -24,20 +24,19 @@ importers:
         version: link:../data-base
 
   packages/ui-js:
-    dependencies:
+    devDependencies:
       '@naworo-js/tool':
         specifier: workspace:*
         version: link:../tool
 
   packages/ui-vue:
-    dependencies:
+    devDependencies:
       '@naworo-js/tool':
         specifier: workspace:*
         version: link:../tool
       '@naworo-js/ui-js':
         specifier: workspace:*
         version: link:../ui-js
-    devDependencies:
       vue:
         specifier: ^3.5.18
         version: 3.5.40(typescript@5.9.3)
@@ -46,7 +45,7 @@ importers:
         version: 3.3.8(typescript@5.9.3)
 
   packages/user:
-    dependencies:
+    devDependencies:
       '@naworo-js/tool':
         specifier: workspace:*
         version: link:../tool

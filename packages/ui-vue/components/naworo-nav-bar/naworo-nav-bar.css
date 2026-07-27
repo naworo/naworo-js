@@ -1,0 +1,16 @@
+.naworo-nav-bar {
+    --naworo-nav-bar-bg: var(--naworo-color-surface);
+    --naworo-nav-bar-border-color: var(--naworo-color-border);
+    --naworo-nav-bar-text-color: var(--naworo-color-text-primary);
+    --naworo-nav-bar-subtitle-color: var(--naworo-color-text-secondary);
+    --naworo-nav-bar-icon-color: var(--naworo-color-text-primary);
+    --naworo-nav-bar-height: 48px;
+    --naworo-nav-bar-padding-x: 16px;
+    --naworo-nav-bar-title-font-size: 17px;
+    --naworo-nav-bar-subtitle-font-size: 12px;
+    --naworo-nav-bar-left-width: 32px;
+    --naworo-nav-bar-right-width: 72px;
+    --naworo-nav-bar-action-size: 32px;
+    --naworo-nav-bar-icon-size: 18px;
+    --naworo-nav-bar-shadow: 0 10px 30px -24px var(--naworo-shadow-color);
+}

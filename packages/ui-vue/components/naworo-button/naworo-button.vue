@@ -3,9 +3,7 @@
       :custom-style="{
         position: 'relative',
         display,
-        ...handleContainerStyle(customStyle),
-        width: containerStyle.width,
-        height: containerStyle.height,
+        ...handleContainerStyle(customStyle)
       }"
   >
     <view
@@ -310,8 +308,6 @@ export default {
     // 容器样式中间部分
     handleContainerStyle(customStyle) {
       const styleIn = tool.util.deepCopy(customStyle || {});
-      styleIn.width = null;
-      styleIn.height = null;
       return styleIn;
     },
 
