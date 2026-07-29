@@ -271,6 +271,8 @@ export class ToolRequestServiceImpl implements IToolRequestService {
             };
         }
 
+        delete headersOfOut["Content-Type"];
+        delete headersOfOut["content-type"];
 
         if (
             typeof file === "string" &&

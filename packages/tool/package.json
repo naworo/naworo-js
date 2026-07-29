@@ -1,6 +1,6 @@
 {
   "name": "@naworo-js/tool",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Tooling package for Naworo projects.",
   "type": "module",
   "main": "./dist/index.js",
