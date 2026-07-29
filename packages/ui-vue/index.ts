@@ -1,9 +1,9 @@
 import type { App } from "vue";
-import { NaworoButton, KtInput, NaworoCheckbox, NaworoNavBar, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch } from "./components";
+import { NaworoButton, NaworoInput, NaworoCheckbox, NaworoNavBar, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch } from "./components";
 
 const components = [
     ["NaworoButton", "naworo-button", NaworoButton],
-    ["KtInput", "kt-input", KtInput],
+    ["NaworoInput", "naworo-input", NaworoInput],
     ["NaworoCheckbox", "naworo-checkbox", NaworoCheckbox],
     ["NaworoNavBar", "naworo-nav-bar", NaworoNavBar],
     ["NaworoIcon", "naworo-icon", NaworoIcon],
@@ -21,6 +21,6 @@ const uiVue = {
     }
 };
 
-export { NaworoButton, KtInput, NaworoCheckbox, NaworoNavBar, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch };
+export { NaworoButton, NaworoInput, NaworoCheckbox, NaworoNavBar, NaworoIcon, NaworoOneLineText, NaworoPopup, NaworoSwitch };
 
 export default uiVue;

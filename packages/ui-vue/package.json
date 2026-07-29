@@ -1,6 +1,6 @@
 {
   "name": "@naworo-js/ui-vue",
-  "version": "0.0.4",
+  "version": "0.0.6",
   "description": "Vue UI package for Naworo projects.",
   "type": "module",
   "main": "./index.ts",

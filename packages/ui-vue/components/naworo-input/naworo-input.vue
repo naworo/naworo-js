@@ -348,7 +348,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import "./kt-input.css";
+@import "naworo-input.css";
 
 .kt-input {
   position: relative;

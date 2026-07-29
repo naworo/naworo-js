@@ -1,6 +1,6 @@
 {
   "name": "@naworo-js/ui-js",
-  "version": "0.0.4",
+  "version": "0.0.6",
   "description": "JavaScript UI package for Naworo projects.",
   "type": "module",
   "main": "./dist/index.js",

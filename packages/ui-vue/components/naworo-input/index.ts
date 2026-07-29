@@ -1,3 +1,3 @@
-import KtInput from "./kt-input.vue";
+import NaworoInput from "./naworo-input.vue";
 
-export default KtInput;
+export default NaworoInput;
